@@ -37,7 +37,8 @@ OBD pins used: 7 = K-line, 16 = +12 V, 4/5 = ground, 1 = diagnostic mode.
 
 ## Download and run (Windows)
 
-1. Get `mitsu-kkl-<version>-windows.zip` from **[Releases](../../releases)** and unzip it anywhere.
+1. Get `mitsu-kkl-<version>-windows.zip` from **[Releases](../../releases)** and unzip it anywhere
+   (on 32-bit Windows: `mitsu-kkl-<version>-windows-x86.zip`).
 2. For an FTDI cable, install the FTDI driver (VCP + D2XX) from [ftdichip.com](https://ftdichip.com/drivers/). Windows often installs it by itself.
 3. Plug the cable into the car, ground pin 1, switch the ignition on (engine may stay off).
 4. Start **`mut_gui.exe`**, pick the cable in the *Interface* list (or leave *Automatic*), leave *ECU init* on *Auto*, press *Connect*.
@@ -86,6 +87,8 @@ python kkl_probe.py selftest
 ```
 
 `build_exe.ps1` builds the two .exe files and the release zip with PyInstaller.
+`build_exe32.ps1` does the same for 32-bit Windows (`...-windows-x86.zip`); it needs a 32-bit Python
+(found via `py -0p`, or pass `-Python <path to python.exe>`).
 
 ## Web page (browser, phone)
 
